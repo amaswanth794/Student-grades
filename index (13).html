@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grades Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+            padding: 35px 7%;
+        }
+
+        header .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .school {
+            font-size: 14px;
+            opacity: 0.85;
+            margin-top: 5px;
+        }
+
+        .academic-year {
+            background: rgba(255,255,255,0.15);
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+
+        /* Main */
+        main {
+            width: 86%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #64748b;
+        }
+
+        /* Cards */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.07);
+            border: 1px solid #e5e7eb;
+        }
+
+        .stat-title {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        /* Table */
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.07);
+            overflow-x: auto;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .table-header h2 {
+            font-size: 21px;
+        }
+
+        .student-info {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 17px 15px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .student-name {
+            font-weight: 700;
+        }
+
+        .score {
+            font-weight: 700;
+        }
+
+        /* Grade badges */
+        .grade {
+            display: inline-block;
+            min-width: 42px;
+            text-align: center;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-weight: 800;
+        }
+
+        .a-plus {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .a {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .b-plus {
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+
+        .b {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .c {
+            background: #ffedd5;
+            color: #c2410c;
+        }
+
+        .d {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* Description section */
+        .description-section {
+            margin-top: 30px;
+        }
+
+        .description-section h2 {
+            margin-bottom: 18px;
+        }
+
+        .grade-description {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .description-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        }
+
+        .description-card .grade {
+            margin-bottom: 12px;
+        }
+
+        .description-card h3 {
+            margin-bottom: 6px;
+        }
+
+        .description-card p {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* Progress */
+        .progress-box {
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.07);
+        }
+
+        .progress-row {
+            margin: 18px 0;
+        }
+
+        .progress-title {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .progress {
+            width: 100%;
+            height: 9px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #2563eb, #06b6d4);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 45px;
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grade-description {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 25px 5%;
+            }
+
+            header .top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            main {
+                width: 92%;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .grade-description {
+                grid-template-columns: 1fr;
+            }
+
+            .table-container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="top">
+            <div>
+                <div class="logo">🎓 Student Grades</div>
+                <div class="school">Academic Performance Dashboard</div>
+            </div>
+
+            <div class="academic-year">
+                Academic Year 2025–26
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <section class="welcome">
+            <h1>Student Grade Report</h1>
+            <p>View student performance, scores, grades and grade descriptions.</p>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-title">Total Students</div>
+                <div class="stat-value">08</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-title">Class Average</div>
+                <div class="stat-value">82.4%</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-title">Highest Score</div>
+                <div class="stat-value">96%</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-title">Pass Rate</div>
+                <div class="stat-value">100%</div>
+            </div>
+
+        </section>
+
+        <!-- Student Table -->
+        <section class="table-container">
+
+            <div class="table-header">
+                <div>
+                    <h2>Student Grades</h2>
+                    <div class="student-info">
+                        Final Examination Results
+                    </div>
+                </div>
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Student Name</th>
+                        <th>Mathematics</th>
+                        <th>Science</th>
+                        <th>English</th>
+                        <th>Average</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>01</td>
+                        <td class="student-name">Arjun Kumar</td>
+                        <td class="score">96</td>
+                        <td class="score">94</td>
+                        <td class="score">95</td>
+                        <td>95%</td>
+                        <td><span class="grade a-plus">A+</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>02</td>
+                        <td class="student-name">Ananya Raj</td>
+                        <td class="score">92</td>
+                        <td class="score">91</td>
+                        <td class="score">93</td>
+                        <td>92%</td>
+                        <td><span class="grade a-plus">A+</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>03</td>
+                        <td class="student-name">Rahul Das</td>
+                        <td class="score">87</td>
+                        <td class="score">89</td>
+                        <td class="score">86</td>
+                        <td>87%</td>
+                        <td><span class="grade a">A</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>04</td>
+                        <td class="student-name">Meera Nair</td>
+                        <td class="score">84</td>
+                        <td class="score">82</td>
+                        <td class="score">85</td>
+                        <td>84%</td>
+                        <td><span class="grade a">A</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>05</td>
+                        <td class="student-name">Vishnu S</td>
+                        <td class="score">79</td>
+                        <td class="score">81</td>
+                        <td class="score">78</td>
+                        <td>79%</td>
+                        <td><span class="grade b-plus">B+</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>06</td>
+                        <td class="student-name">Diya Joseph</td>
+                        <td class="score">74</td>
+                        <td class="score">77</td>
+                        <td class="score">75</td>
+                        <td>75%</td>
+                        <td><span class="grade b">B</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>07</td>
+                        <td class="student-name">Akhil P</td>
+                        <td class="score">68</td>
+                        <td class="score">70</td>
+                        <td class="score">66</td>
+                        <td>68%</td>
+                        <td><span class="grade c">C</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>08</td>
+                        <td class="student-name">Nithin K</td>
+                        <td class="score">61</td>
+                        <td class="score">64</td>
+                        <td class="score">62</td>
+                        <td>62%</td>
+                        <td><span class="grade c">C</span></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- Grade Description -->
+        <section class="description-section">
+
+            <h2>Grade Description</h2>
+
+            <div class="grade-description">
+
+                <div class="description-card">
+                    <span class="grade a-plus">A+</span>
+                    <h3>Outstanding</h3>
+                    <p>
+                        90–100%. Exceptional performance showing excellent
+                        understanding and mastery of the subject.
+                    </p>
+                </div>
+
+                <div class="description-card">
+                    <span class="grade a">A</span>
+                    <h3>Excellent</h3>
+                    <p>
+                        80–89%. Excellent academic performance with strong
+                        understanding of the subject.
+                    </p>
+                </div>
+
+                <div class="description-card">
+                    <span class="grade b-plus">B+</span>
+                    <h3>Very Good</h3>
+                    <p>
+                        75–79%. Very good performance with a solid
+                        understanding of most concepts.
+                    </p>
+                </div>
+
+                <div class="description-card">
+                    <span class="grade b">B</span>
+                    <h3>Good</h3>
+                    <p>
+                        70–74%. Good performance with satisfactory knowledge
+                        and understanding.
+                    </p>
+                </div>
+
+                <div class="description-card">
+                    <span class="grade c">C</span>
+                    <h3>Average</h3>
+                    <p>
+                        60–69%. Average performance. Additional practice
+                        can help improve understanding.
+                    </p>
+                </div>
+
+                <div class="description-card">
+                    <span class="grade d">D</span>
+                    <h3>Needs Improvement</h3>
+                    <p>
+                        Below 60%. The student needs additional support,
+                        practice and improvement.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Performance -->
+        <section class="progress-box">
+
+            <h2>Class Performance</h2>
+
+            <div class="progress-row">
+                <div class="progress-title">
+                    <span>Mathematics</span>
+                    <span>82%</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-bar" style="width:82%;"></div>
+                </div>
+            </div>
+
+            <div class="progress-row">
+                <div class="progress-title">
+                    <span>Science</span>
+                    <span>84%</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-bar" style="width:84%;"></div>
+                </div>
+            </div>
+
+            <div class="progress-row">
+                <div class="progress-title">
+                    <span>English</span>
+                    <span>81%</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-bar" style="width:81%;"></div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Student Grades Dashboard | Academic Performance System</p>
+    </footer>
+
+</body>
+</html>
